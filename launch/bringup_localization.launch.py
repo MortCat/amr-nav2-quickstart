@@ -17,6 +17,7 @@ def generate_launch_description():
     map_yaml = LaunchConfiguration('map')
     amcl_params = LaunchConfiguration('amcl_params')
     nav2_params = LaunchConfiguration('nav2_params')
+    autostart = LaunchConfiguration('autostart')
     use_rviz = LaunchConfiguration('use_rviz')
     rviz_config = LaunchConfiguration('rviz_config')
     robot_description_file = LaunchConfiguration('robot_description_file')
@@ -34,7 +35,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'rviz_config',
-            default_value=PathJoinSubstitution([pkg, 'config', 'amr_nav2_safe.rviz']),
+            default_value=PathJoinSubstitution([pkg, 'config', 'amr_nav2_map_only.rviz']),
         ),
 
         # Odom child_frame_id fix (IsaacSim omits child_frame_id)
@@ -101,6 +102,19 @@ def generate_launch_description():
             parameters=[amcl_params, {'use_sim_time': use_sim_time}],
         ),
 
+        # Activate localization lifecycle nodes so /map is published to RViz
+        Node(
+            package='nav2_lifecycle_manager',
+            executable='lifecycle_manager',
+            name='lifecycle_manager_localization',
+            output='screen',
+            parameters=[{
+                'use_sim_time': use_sim_time,
+                'autostart': autostart,
+                'node_names': ['map_server', 'amcl'],
+            }],
+        ),
+
         # Nav2
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
@@ -109,7 +123,7 @@ def generate_launch_description():
             launch_arguments={
                 'use_sim_time': use_sim_time,
                 'params_file': nav2_params,
-                'autostart': LaunchConfiguration('autostart'),
+                'autostart': autostart,
             }.items()
         ),
 

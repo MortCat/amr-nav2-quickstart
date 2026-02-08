@@ -32,14 +32,40 @@ source install/setup.bash
 
 ## Run
 
-### 1) SLAM mode (build map + navigate)
-
-### 2) Localization mode (use existing map + navigate)
-
-### 3) Override RViz config (optional)
+### 1) SLAM mode (scan and build map)
 ```bash
-cd amr_ws
-./scripts/ros2_env.sh --use-sim-time=true launch amr_nav2_bringup bringup_slam.launch.py use_rviz:=true rviz_config:=$PWD/src/amr_nav2_bringup/config/amr_nav2_map_only.rviz
+cd /path/to/amr_ws/src/amr_nav2_bringup/scripts
+bash slam_run.sh
+```
+
+### 2) Save map after SLAM scan is complete
+Keep `slam_run.sh` running, then execute this in another terminal:
+```bash
+cd /path/to/amr_ws/src/amr_nav2_bringup/scripts
+mkdir -p ../config/maps
+bash ros2_env.sh run nav2_map_server map_saver_cli -f ../config/maps/my_map
+```
+
+Generated files:
+- `../config/maps/my_map.yaml`
+- `../config/maps/my_map.pgm`
+
+### 3) Localization mode (use saved map + navigate)
+```bash
+cd /path/to/amr_ws/src/amr_nav2_bringup/scripts
+MAP_YAML=../config/maps/my_map.yaml bash localization_run.sh
+```
+
+### 4) Override RViz config (optional)
+```bash
+cd /path/to/amr_ws/src/amr_nav2_bringup/scripts
+bash slam_run.sh use_rviz:=true rviz_config:=../config/amr_nav2_map_only.rviz
+```
+
+### 5) Localization mode with extra launch args (optional)
+```bash
+cd /path/to/amr_ws/src/amr_nav2_bringup/scripts
+MAP_YAML=../config/maps/my_map.yaml bash localization_run.sh use_rviz:=false
 ```
 
 ## Required input topics (from simulator/drivers)
