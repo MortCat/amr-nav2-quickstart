@@ -1,0 +1,26 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+
+    frames:
+      map: "map"
+      odom: "odom"
+      base_link: "base_link"
+      laser: "sim_lidar"
+      imu: "sim_imu"
+
+    topics:
+      odom: "/odom"
+      imu: "/imu"
+      scan: "/laser_scan"
+      cmd_vel: "/cmd_vel"
+      diff_wheel_cmd: "/diff_wheel_cmd"
+      odom_filtered: "/odometry/filtered"
+      goal_pose: "/goal_pose"
+
+    robot:
+      radius_m: 0.30
+
+    lidar:
+      range_min: 0.05
+      range_max: 30.0

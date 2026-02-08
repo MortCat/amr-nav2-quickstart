@@ -1,0 +1,19 @@
+amcl:
+  ros__parameters:
+    use_sim_time: true
+    tf_broadcast: true
+    global_frame_id: "map"
+    odom_frame_id: "odom"
+    base_frame_id: "base_link"
+    scan_topic: "/laser_scan"
+
+    min_particles: 500
+    max_particles: 2000
+    kld_err: 0.05
+    kld_z: 0.99
+    update_min_d: 0.10
+    update_min_a: 0.10
+
+    laser_model_type: "likelihood_field"
+    laser_min_range: 0.05
+    laser_max_range: 30.0
