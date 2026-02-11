@@ -6,11 +6,16 @@ Minimal and practical Nav2 bringup for AMR simulation or hardware integration.
 - `bringup_slam.launch.py`: SLAM mapping + Nav2.
 - `bringup_localization.launch.py`: map-based localization (AMCL) + Nav2.
 - `odom_child_frame_fix`: republishes `/odom` to `/odometry/filtered` and fixes `child_frame_id`/optional TF.
-- `slam_toolbox_activator`: configures and activates `slam_toolbox` lifecycle node.
-- `nav2_activator`: fallback activator for Nav2 lifecycle nodes.
+- `lifecycle_activator`: generic lifecycle activator used for SLAM toolbox and Nav2 fallback activation.
 - `robot_description_publisher`: publishes URDF string to `/robot_description` for RViz RobotModel.
 - `cmd_vel_to_diff_wheel`: converts `/cmd_vel` (Twist) to `/diff_wheel_cmd` (left/right wheel command).
 - `goal_bridge` (optional): forwards `/goal_pose` to Nav2 `NavigateToPose` action.
+
+## Node folder layout
+- `amr_nav2_bringup/nodes/orchestration`: startup/lifecycle flow control nodes.
+- `amr_nav2_bringup/nodes/adapters`: topic/action conversion and compatibility nodes.
+- `amr_nav2_bringup/nodes/visualization`: RViz or model-display support nodes.
+- `amr_nav2_bringup/nodes/sensors`: sensor communication and preprocessing nodes (for now kept in this package).
 
 ## Prerequisites
 - Ubuntu + ROS 2 Jazzy (or compatible distro).

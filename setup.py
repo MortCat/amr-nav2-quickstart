@@ -1,4 +1,4 @@
-from setuptools import setup
+from setuptools import find_packages, setup
 from glob import glob
 import os
 
@@ -7,7 +7,7 @@ package_name = 'amr_nav2_bringup'
 setup(
     name=package_name,
     version='0.1.0',
-    packages=[package_name, package_name + '.nodes'],
+    packages=find_packages(),
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
@@ -26,12 +26,13 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'goal_bridge = amr_nav2_bringup.nodes.goal_bridge:main',
-            'cmd_vel_to_diff_wheel = amr_nav2_bringup.nodes.cmd_vel_to_diff_wheel:main',
-            'odom_child_frame_fix = amr_nav2_bringup.nodes.odom_child_frame_fix:main',
-            'slam_toolbox_activator = amr_nav2_bringup.nodes.slam_toolbox_activator:main',
-            'nav2_activator = amr_nav2_bringup.nodes.nav2_activator:main',
-            'robot_description_publisher = amr_nav2_bringup.nodes.robot_description_publisher:main',
+            'goal_bridge = amr_nav2_bringup.nodes.adapters.goal_bridge:main',
+            'cmd_vel_to_diff_wheel = amr_nav2_bringup.nodes.adapters.cmd_vel_to_diff_wheel:main',
+            'odom_child_frame_fix = amr_nav2_bringup.nodes.adapters.odom_child_frame_fix:main',
+            'lifecycle_activator = amr_nav2_bringup.nodes.orchestration.lifecycle_activator:main',
+            'slam_toolbox_activator = amr_nav2_bringup.nodes.orchestration.lifecycle_activator:main',
+            'nav2_activator = amr_nav2_bringup.nodes.orchestration.lifecycle_activator:main',
+            'robot_description_publisher = amr_nav2_bringup.nodes.visualization.robot_description_publisher:main',
         ],
     },
 )

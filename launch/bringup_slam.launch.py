@@ -11,7 +11,17 @@ from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
     pkg = FindPackageShare('amr_nav2_bringup')
-    nav2_bringup = FindPackageShare('nav2_bringup')
+    nav2_lifecycle_nodes = [
+        'controller_server',
+        'smoother_server',
+        'planner_server',
+        'route_server',
+        'behavior_server',
+        'velocity_smoother',
+        'collision_monitor',
+        'bt_navigator',
+        'waypoint_follower',
+    ]
 
     use_sim_time = LaunchConfiguration('use_sim_time')
     slam_params = LaunchConfiguration('slam_params')
@@ -93,16 +103,21 @@ def generate_launch_description():
         # Activate slam_toolbox lifecycle
         Node(
             package='amr_nav2_bringup',
-            executable='slam_toolbox_activator',
+            executable='lifecycle_activator',
             name='slam_toolbox_activator',
             output='screen',
-            parameters=[{'use_sim_time': use_sim_time, 'node_name': '/slam_toolbox'}],
+            parameters=[{
+                'use_sim_time': use_sim_time,
+                'node_name': '/slam_toolbox',
+                'activation_retries': 1,
+                'timeout_sec': 10.0,
+            }],
         ),
 
         # Nav2
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
-                PathJoinSubstitution([nav2_bringup, 'launch', 'navigation_launch.py'])
+                PathJoinSubstitution([pkg, 'launch', 'navigation_stack.launch.py'])
             ),
             launch_arguments={
                 'use_sim_time': use_sim_time,
@@ -114,11 +129,12 @@ def generate_launch_description():
         # Ensure Nav2 nodes are activated (fallback if lifecycle manager fails)
         Node(
             package='amr_nav2_bringup',
-            executable='nav2_activator',
+            executable='lifecycle_activator',
             name='nav2_activator',
             output='screen',
             parameters=[{
                 'use_sim_time': use_sim_time,
+                'node_names': nav2_lifecycle_nodes,
                 'startup_delay_sec': 3.0,
                 'wait_timeout_sec': 12.0,
                 'wait_for_publishers': ['/odometry/filtered', '/laser_scan'],

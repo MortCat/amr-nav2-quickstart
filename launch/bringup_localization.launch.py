@@ -11,7 +11,6 @@ from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
     pkg = FindPackageShare('amr_nav2_bringup')
-    nav2_bringup = FindPackageShare('nav2_bringup')
 
     use_sim_time = LaunchConfiguration('use_sim_time')
     map_yaml = LaunchConfiguration('map')
@@ -118,7 +117,7 @@ def generate_launch_description():
         # Nav2
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
-                PathJoinSubstitution([nav2_bringup, 'launch', 'navigation_launch.py'])
+                PathJoinSubstitution([pkg, 'launch', 'navigation_stack.launch.py'])
             ),
             launch_arguments={
                 'use_sim_time': use_sim_time,
