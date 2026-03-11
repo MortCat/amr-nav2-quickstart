@@ -1,6 +1,7 @@
 # amr_nav2_bringup
-
 Minimal and practical Nav2 bringup for AMR simulation or hardware integration.
+
+![UI Preview](config/demo_by_rviz.png)
 
 ## What this package includes
 - `bringup_slam.launch.py`: SLAM mapping + Nav2.
